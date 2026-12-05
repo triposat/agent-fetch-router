@@ -8,7 +8,7 @@ A cheapest-first fetch tool for AI agents. `fetch_for_agent()` in `router.py` tr
 pip install -r requirements.txt   # Python 3.10 or later
 python example.py                 # 2 live fetches, less than $0.01 of Apify usage
 pip install tiktoken
-python run_test.py                # the article's 34-page test, about $0.07. Ask before running it
+python run_test.py                # the 34-page test in pages.py, about $0.07. Ask before running it
 ```
 
 Both scripts need `APIFY_TOKEN` in the environment.

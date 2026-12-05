@@ -2,8 +2,6 @@
 
 A fetch tool for AI agents that tries the cheapest way first. For each URL, it makes one free request, then calls [Apify Web Fetch](https://apify.com/apify/web-fetch), then runs a platform-specific [Apify Actor](https://apify.com/store). It returns the first result that holds real data, not a block page.
 
-It goes with the article [Build vs buy the web data layer for your AI agent](https://blog.apify.com/build-vs-buy-web-data-layer-ai-agent/).
-
 ## Quick start
 
 You need Python 3.10 or later and an [Apify API token](https://console.apify.com/settings/integrations). The Apify Free plan is enough.
@@ -78,7 +76,7 @@ To let any MCP client call the router as one tool, deploy it as an Apify Actor:
 3. Deploy it with `apify push`.
 4. Add it to the Apify MCP server URL: `https://mcp.apify.com/?tools=actors,apify/web-fetch,<your-username>/<actor-name>`
 
-## Reproduce the article's test
+## Run the full test
 
 `run_test.py` runs the router on the 34 pages in `pages.py` and saves the results to `results/`. A full run uses about $0.07 of Apify usage.
 

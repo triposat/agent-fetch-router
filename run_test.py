@@ -1,4 +1,4 @@
-"""Run the router on the 34 test pages from the article and save the results to results/.
+"""Run the router on the 34 test pages in pages.py and save the results to results/.
 
 Usage: pip install tiktoken, then python run_test.py (needs APIFY_TOKEN).
 """
