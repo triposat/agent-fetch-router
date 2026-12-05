@@ -28,10 +28,11 @@ for page in PAGES:
         html = httpx.get(page["url"], headers={"User-Agent": AGENT_UA}, follow_redirects=True, timeout=40).text
     except httpx.HTTPError:
         html = ""
-    row = {"id": page["id"], "set": "test14" if page["must"] else "agent_reads", "step": res["step"],
-           "tried": res["tried"], "cost_usd": res["cost_usd"], "step_costs": res.get("step_costs"), "tokens_to_model": tokens(res["content"]),
-           "raw_html_tokens": tokens(html), "secs": round(time.monotonic() - t0, 1),
-           "content_head": (res["content"] or "")[:3000]}  # kept so every pass can be audited
+    row = {"id": page["id"], "set": "target" if page["must"] else "agent_read", "step": res["step"],
+           "tried": res["tried"], "cost_usd": res["cost_usd"], "step_costs": res["step_costs"],
+           "tokens_to_model": tokens(res["content"]), "raw_html_tokens": tokens(html),
+           "secs": round(time.monotonic() - t0, 1),
+           "content_head": (res["content"] or "")[:3000]}  # first 3k characters, to check each result by hand
     rows.append(row)
     print(f"{row['id'][:28]:28s} step={str(row['step']):9s} cost=${row['cost_usd']:<8} "
           f"tokens={row['tokens_to_model']:<7} html_tokens={row['raw_html_tokens']:<7} tried={row['tried']}", flush=True)
