@@ -71,7 +71,7 @@ The router moves to the next step after any error. For production, also add thes
 
 To let any MCP client call the router as one tool, deploy it as an Apify Actor:
 
-1. Create a Python Actor with `apify create` from the [Apify CLI](https://docs.apify.com/cli/docs), and copy `router.py` and `content_check.py` into it.
+1. Create a Python Actor with `apify create` from the [Apify CLI](https://docs.apify.com/cli/docs). Copy `router.py` and `content_check.py` into it, and add the two packages from this repo's `requirements.txt` to the Actor's `requirements.txt`.
 2. Give its input schema two fields, `url` and `must`. Its main code calls `fetch_for_agent()` and saves the result to the run's default dataset.
 3. Deploy it with `apify push`.
 4. Add it to the Apify MCP server URL: `https://mcp.apify.com/?tools=actors,apify/web-fetch,<your-username>/<actor-name>`
